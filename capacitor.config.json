@@ -1,0 +1,2 @@
+{ "appId": "com.dipakpal.apexrush", "appName": "Apex Rush", "webDir": "www", "backgroundColor": "#15171d",
+  "android": { "allowMixedContent": false } }
