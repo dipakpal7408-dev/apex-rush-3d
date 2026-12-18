@@ -1,8 +1,19 @@
 # Apex Rush: 3D Traffic Racer
 
-A 3D arcade traffic racer that runs in any modern browser and ships to Android as a Play Store app. **100 levels, 10 worlds, boss levels, original synthesized music, touch + keyboard controls.** No assets to download, no accounts, no ads, no tracking.
+<div align="center">
 
-Play: `https://dipakpal7408-dev.github.io/apex-rush-3d/` (after enabling GitHub Pages, see below)
+**A 3D arcade traffic racer with 100 levels, 10 worlds, boss levels, original synthesized music, and keyboard + touch controls.**
+
+<br>
+
+[![Play Apex Rush](https://img.shields.io/badge/PLAY_APEX_RUSH-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dipakpal7408-dev.github.io/apex-rush-3d/)
+[![Download Latest Release](https://img.shields.io/badge/DOWNLOAD_RELEASE-18181b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)
+
+**[Open the live game](https://dipakpal7408-dev.github.io/apex-rush-3d/) | [Download the latest ZIP](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)**
+
+</div>
+
+No assets to download, no accounts, no ads, no tracking.
 
 ## Features
 - Real 3D scenes (three.js r128, bundled locally so the game works offline)
