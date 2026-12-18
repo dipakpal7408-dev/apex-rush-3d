@@ -13,23 +13,29 @@
     constructor(lv, seed) {
       this.lv = lv; this.rng = mulberry32(seed || lv.n * 7919);
       this.lanes = lv.lanes; this.laneW = 3.2; this.roadW = this.lanes * this.laneW;
-      this.x = 0; this.dist = 0; this.speed = 0; this.health = 100; this.coins = 0;
+      this.x = 0; this.vx = 0; this.dist = 0; this.speed = 0; this.health = 100; this.coins = 0;
       this.nitro = 60; this.boosting = false; this.time = 0; this.near = 0; this.inv = 0;
       this.steer = 0; this.status = 'run'; this.stars = 0;
       this.cars = []; this.pickups = []; this.events = []; this._id = 0;
-      this.nextRow = 70; this.nextCoin = 45; this.safeLane = Math.floor(this.lanes / 2);
+      this.nextRow = 70; this.nextCoin = 45; this.safeLane = Math.floor(this.lanes / 2); this.rowsSinceSafeChange = 2;
       const tv = lv.maxSpeed * (0.3 + this.rng() * 0.1);   // one traffic speed per level keeps rows in formation (every row stays passable)
       this.laneSpeed = Array.from({ length: this.lanes }, () => tv);
     }
     laneX(i) { return (i - (this.lanes - 1) / 2) * this.laneW; }
     _spawnRow() {
-      if (this.rng() < 0.25) this.safeLane = Math.max(0, Math.min(this.lanes - 1, this.safeLane + (this.rng() < 0.5 ? -1 : 1)));
+      if (this.rowsSinceSafeChange >= 2 && this.rng() < 0.25) {
+        this.safeLane = Math.max(0, Math.min(this.lanes - 1, this.safeLane + (this.rng() < 0.5 ? -1 : 1)));
+        this.rowsSinceSafeChange = 0;
+      } else this.rowsSinceSafeChange++;
       const free = []; for (let i = 0; i < this.lanes; i++) if (i !== this.safeLane) free.push(i);
       const n = this.rng() < this.lv.pair ? 2 : 1;
       for (let k = 0; k < n && free.length; k++) {
         const lane = free.splice(Math.floor(this.rng() * free.length), 1)[0];
+        const truck = this.rng() < 0.18;
+        const models = ['coupe', 'sedan', 'suv'];
         this.cars.push({ id: ++this._id, lane, x: this.laneX(lane), d: this.nextRow, v: this.laneSpeed[lane],
-          truck: this.rng() < 0.18, color: Math.floor(this.rng() * 6), hit: false, passed: false, safe: this.safeLane });
+          truck, model: models[Math.floor(this.rng() * models.length)], color: Math.floor(this.rng() * 6),
+          hit: false, passed: false, safe: this.safeLane });
       }
       this.nextRow += Math.max(this.lv.minGap, this.lv.gap * (0.85 + this.rng() * 0.5));
     }
@@ -49,9 +55,15 @@
       else if (this.speed < cap) this.speed = Math.min(cap, this.speed + (wantBoost ? 30 : 16) * dt);
       else this.speed = Math.max(cap, this.speed - 20 * dt);
       this.nitro = wantBoost ? Math.max(0, this.nitro - 28 * dt) : Math.min(100, this.nitro + 4 * dt);
-      this.steer = Math.max(-1, Math.min(1, inp.steer || 0));
+      const steerInput = Math.max(-1, Math.min(1, inp.steer || 0));
+      this.steer += (steerInput - this.steer) * Math.min(1, dt * 8);
+      const grip = Math.max(0.78, 1 - this.speed / lv.maxSpeed * 0.22);
+      this.vx += (this.steer * 18 * grip - this.vx * 3) * dt;
+      this.vx = Math.max(-8 * grip, Math.min(8 * grip, this.vx));
       const lim = this.roadW / 2 - 1.1;
-      this.x = Math.max(-lim, Math.min(lim, this.x + this.steer * 15 * dt * Math.min(1, 0.45 + this.speed / 30)));
+      const nextX = this.x + this.vx * dt;
+      this.x = Math.max(-lim, Math.min(lim, nextX));
+      if (this.x !== nextX) this.vx = 0;
       this.dist += this.speed * dt;
 
       while (this.nextRow < this.dist + 170) this._spawnRow();

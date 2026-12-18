@@ -25,7 +25,7 @@
     let gap = Math.max(13, 40 - n * 0.26);
     let pair = Math.min(0.5, 0.05 + n * 0.0045);
     if (boss) { length = Math.round(length * 1.15); gap *= 0.85; pair = Math.min(0.6, pair + 0.1); }
-    const minGap = Math.max(12, maxSpeed * 0.3);          // room to change lane at closing speed
+    const minGap = Math.max(12, maxSpeed);                // leave time for lane changes at top speed
     const damage = 25 + Math.floor(n / 10) * 2;
     const coinGoal = Math.floor((length / 70) * 5 * 0.45);
     return { n, world, theme: th, boss, name: boss ? BOSS_NAMES[0] : th.name + ' ' + (idx + 1),

@@ -21,6 +21,14 @@ t('crash costs health and slows the car', () => {
   s.cars.push({ id: 999, lane: 1, x: s.x, d: s.dist + 1, v: 0, truck: false, color: 0, hit: false, passed: false }); s.step(1 / 60, {});
   assert(s.health < 100 && s.speed < 20 && s.events.includes('crash'));
 });
+t('steering has grip and lateral inertia', () => {
+  const s = new Sim(Levels.get(1));
+  for (let i = 0; i < 30; i++) s.step(1 / 60, { steer: 1 });
+  const xAtRelease = s.x, vxAtRelease = s.vx;
+  assert(xAtRelease > 0 && vxAtRelease > 0, 'steering accelerates the car sideways');
+  for (let i = 0; i < 30; i++) s.step(1 / 60, { steer: 0 });
+  assert(s.x > xAtRelease && s.vx < vxAtRelease, 'the car coasts while lateral grip settles');
+});
 t('coin pickup increments coins', () => {
   const s = new Sim(Levels.get(1)); s.pickups = [{ id: 5, x: s.x, d: s.dist + 0.5 }]; s.step(1 / 60, {}); assert.strictEqual(s.coins, 1);
 });
@@ -30,7 +38,9 @@ function driver(s) {
   let tgt = null, ba = 1e9;
   for (const c of s.cars) { const a = c.d - s.dist; if (a > 0 && a < ba) { ba = a; tgt = c.safe; } }
   if (tgt === null) tgt = s.safeLane;
-  const dx = s.laneX(tgt) - s.x; return { steer: Math.abs(dx) < 0.2 ? 0 : Math.sign(dx), nitro: false, brake: false };
+  const dx = s.laneX(tgt) - s.x, grip = Math.max(0.78, 1 - s.speed / s.lv.maxSpeed * 0.22);
+  const wantedVx = Math.max(-6, Math.min(6, dx * 2.8));
+  return { steer: Math.max(-1, Math.min(1, (wantedVx - s.vx) * 3 / (18 * grip))), nitro: false, brake: false };
 }
 t('reference driver clears all 100 levels', () => {
   const fails = [];
