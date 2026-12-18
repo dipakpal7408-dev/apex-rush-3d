@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apex Rush: 3D Traffic Racer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Apex Rush is a 3D traffic racing game with 100 levels, 10 worlds and original synth music.">
+<meta name="theme-color" content="#15171d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<section id="menu" class="screen">
+  <div class="panel">
+    <h1>Apex Rush</h1>
+    <p class="lead">Weave through traffic at 300 km/h. Clear 100 levels across 10 worlds.</p>
+    <p id="menu-error" class="error" hidden>This device can't draw 3D graphics. Update your browser or try Chrome.</p>
+    <div class="stack">
+      <button id="btn-play" class="primary" data-focus>Start racing</button>
+      <button id="btn-levels">Choose level</button>
+      <button id="btn-sound" aria-pressed="false">Sound on</button>
+    </div>
+    <div class="field"><span id="car-label">Car colour</span><div id="swatches" role="radiogroup" aria-labelledby="car-label"></div></div>
+    <p class="hint">Steer with arrow keys or A and D. Hold Space for nitro, S to brake, Esc to pause.</p>
+  </div>
+</section>
+
+<section id="levels" class="screen" hidden>
+  <div class="panel wide">
+    <div class="row"><h2>Choose level</h2><span id="total"></span></div>
+    <div id="worlds" role="tablist" aria-label="Worlds"></div>
+    <div id="grid"></div>
+    <button id="btn-menu">Back to menu</button>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <div class="top">
+    <div class="trackbar" aria-hidden="true"><div id="bar-fill"></div><div id="bar-car"></div></div>
+    <div class="row"><span id="hud-name"></span><span class="coin">Coins <b id="coins">0</b> / <span id="goal">0</span></span>
+      <button id="btn-pause" class="small" aria-label="Pause game">Pause</button></div>
+    <div class="healthwrap" role="img" aria-label="Car health"><div id="health" data-low="false"></div></div>
+  </div>
+  <div class="speedo" aria-live="off"><b id="speed">0</b><span>km/h</span></div>
+  <div class="pads">
+    <div class="pad-l"><button class="pad" data-hold="left" aria-label="Steer left">‹</button><button class="pad" data-hold="right" aria-label="Steer right">›</button></div>
+    <div class="pad-r"><button class="pad brake" data-hold="brake" aria-label="Brake">Brake</button>
+      <button class="pad nitro" data-hold="nitro" aria-label="Hold for nitro"><i id="nitro-fill"></i><em>Nitro</em></button></div>
+  </div>
+</div>
+
+<section id="pause" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="pause-t" hidden>
+  <div class="panel"><h2 id="pause-t">Paused</h2>
+    <div class="stack"><button id="btn-resume" class="primary">Resume race</button><button id="pause-retry">Restart level</button><button id="pause-levels">Level list</button></div></div>
+</section>
+
+<section id="result" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="res-title" hidden>
+  <div class="panel"><h2 id="res-title"></h2><div id="res-stars" aria-hidden="true"></div><p id="res-stats"></p>
+    <div class="stack"><button id="res-next" class="primary" data-focus>Next level</button><button id="res-retry">Retry level</button><button id="res-levels">Level list</button></div></div>
+</section>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/levels.js"></script><script src="js/sim.js"></script><script src="js/storage.js"></script>
+<script src="js/audio.js"></script><script src="js/render.js"></script><script src="js/input.js"></script><script src="js/main.js"></script>
+</body>
+</html>
