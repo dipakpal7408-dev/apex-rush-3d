@@ -2,14 +2,21 @@
 
 <div align="center">
 
+[![Version](https://img.shields.io/github/package-json/v/dipakpal7408-dev/apex-rush-3d?style=for-the-badge)](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)
+
 **A 3D arcade traffic racer with 100 levels, 10 worlds, boss levels, original synthesized music, and keyboard + touch controls.**
 
 <br>
 
 [![Play Apex Rush](https://img.shields.io/badge/PLAY_APEX_RUSH-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dipakpal7408-dev.github.io/apex-rush-3d/)
+[![Android APK](https://img.shields.io/badge/ANDROID_APK-build_pending-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)
 [![Download Latest Release](https://img.shields.io/badge/DOWNLOAD_RELEASE-18181b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)
 
 **[Open the live game](https://dipakpal7408-dev.github.io/apex-rush-3d/) | [Download the latest ZIP](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)**
+
+This game uses **JavaScript + Three.js** for 3D graphics and **Capacitor** for the Android app wrapper. It is **not made with Godot**.
+
+An installable Android debug APK will be attached to the next GitHub release. The APK is not published yet; the GitHub Pages link above is the browser version, not an APK.
 
 </div>
 

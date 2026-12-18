@@ -9,12 +9,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - run: npm ci && npm test
       - run: |
           node scripts/build-www.js
           cp -r docs www/docs
           (cd www && zip -r "../apex-rush-3d-${GITHUB_REF_NAME}.zip" .)
+          npx cap add android
+          cd android
+          ./gradlew assembleDebug
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk Apex-Rush-Android.apk
       - uses: softprops/action-gh-release@v2
         with:
-          files: apex-rush-3d-${{ github.ref_name }}.zip
+          files: |
+            apex-rush-3d-${{ github.ref_name }}.zip
+            Apex-Rush-Android.apk
           generate_release_notes: true
