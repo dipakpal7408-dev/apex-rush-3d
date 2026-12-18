@@ -14,8 +14,6 @@ jobs:
         with: { node-version: 20 }
       - run: node scripts/build-www.js && cp -r docs www/docs
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with: { path: www }
       - id: d

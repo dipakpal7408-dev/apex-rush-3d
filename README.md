@@ -8,15 +8,23 @@
 
 <br>
 
-[![Play Apex Rush](https://img.shields.io/badge/PLAY_APEX_RUSH-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dipakpal7408-dev.github.io/apex-rush-3d/)
+[![Play in Browser](https://img.shields.io/badge/PLAY_IN_BROWSER-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dipakpal7408-dev.github.io/apex-rush-3d/)
 [![Download Android APK](https://img.shields.io/badge/ANDROID_APK-download-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest/download/Apex-Rush-Android.apk)
 [![Download Latest Release](https://img.shields.io/badge/DOWNLOAD_RELEASE-18181b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)
 
-**[Open the live game](https://dipakpal7408-dev.github.io/apex-rush-3d/) | [Download the latest ZIP](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)**
+**[Play in browser (Pages must be enabled)](https://dipakpal7408-dev.github.io/apex-rush-3d/) | [Download the latest ZIP](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest)**
 
 This game uses **JavaScript + Three.js** for 3D graphics and **Capacitor** for the Android app wrapper. It is **not made with Godot**.
 
-**[Direct Android APK download](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest/download/Apex-Rush-Android.apk)** (debug build; allow your browser to install apps when Android asks). The GitHub Pages link above opens the browser version.
+**[Direct Android APK download](https://github.com/dipakpal7408-dev/apex-rush-3d/releases/latest/download/Apex-Rush-Android.apk)** (free sideload build with the Apex Rush launcher icon; not a Play Store release).
+
+### Install on Android
+1. Open the APK link above on the phone and download the file.
+2. Tap the completed download, then tap **Install**.
+3. If Android asks, allow **Install unknown apps** for that browser/file manager, return to the APK, and confirm **Install**.
+4. Open **Apex Rush** from the app drawer. The app icon is added when installation finishes.
+
+Android requires the user to confirm APK installation; a website cannot silently install an app or bypass the security prompt. The Play Store route avoids the unknown-apps prompt, but still requires the user to tap **Install**.
 
 </div>
 
@@ -73,22 +81,22 @@ scripts/              Level-doc generator, Android www build, publish helper
 - [Changelog](CHANGELOG.md)
 
 ## Android / Play Store
-Short version (full guide in [docs/PLAY_STORE.md](docs/PLAY_STORE.md)):
+The direct APK download above is free. The APK is for direct testing/sharing and is not the signed Android App Bundle required for a Play Store production release. The complete setup, build, signing and submission checklist is in [docs/PLAY_STORE.md](docs/PLAY_STORE.md):
 ```bash
-npm install
-npm run android:add     # first time only
+npm ci
+npm run android:add      # creates android/ on first run
 npm run android:sync
-npm run android:open    # opens Android Studio -> Build > Generate Signed Bundle (AAB)
+npm run android:open     # Android Studio > Generate Signed Bundle / APK
 ```
 
 ## Hindi me short summary
 Ye ek 3D car racing game hai jisme 100 levels, 10 worlds, boss levels, nitro, coins aur original music hai. Browser me `index.html` kholkar ya `npm start` se chalao. Android ke liye `docs/PLAY_STORE.md` follow karo.
 
 ## GitHub Pages
-Repo Settings > Pages > Source: **GitHub Actions**. The workflow in `.github/workflows/pages.yml` deploys on every push to `main`.
+One-time repository-owner setup is required: **Settings > Pages > Build and deployment > Source: GitHub Actions**. After that, the workflow in `.github/workflows/pages.yml` deploys on every push to `main`. Until Pages is enabled, the browser link returns 404; use the Android APK above in the meantime.
 
 ## Releases (archive)
-Pushing a tag like `v1.0.0` runs `.github/workflows/release.yml`, which tests the game and attaches `apex-rush-3d-<version>.zip` to a GitHub Release. That zip is the downloadable archive.
+Pushing a tag like `v1.0.2` runs `.github/workflows/release.yml`, tests the game, generates the Android launcher icon from `docs/store/app-icon-512.png`, and attaches both `Apex-Rush-Android.apk` and `apex-rush-3d-<version>.zip` to a GitHub Release. The APK is a free debug/sideload build, not a Play Store-signed production app bundle.
 
 ## License
 MIT. See [LICENSE](LICENSE).

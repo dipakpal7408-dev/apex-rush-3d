@@ -27,8 +27,10 @@ Features
 
 **Category:** Games > Racing
 **Tags:** Racing, Arcade, Casual, Offline
-**Contact email:** (add your support email)
-**Privacy policy URL:** https://dipakpal7408-dev.github.io/apex-rush-3d/docs/PRIVACY_POLICY.html (or the GitHub file URL)
+**Contact email:** (the developer must enter a real, monitored support email before submission)
+**Privacy policy URL:** https://github.com/dipakpal7408-dev/apex-rush-3d/blob/main/docs/PRIVACY_POLICY.md
+
+The GitHub Pages policy URL may be used after Pages is enabled and deployed: `https://dipakpal7408-dev.github.io/apex-rush-3d/docs/PRIVACY_POLICY.md`. Verify that the selected URL opens publicly without signing in before submitting it.
 
 ## Release notes (en-US)
 First release: 100 levels, 10 worlds, nitro, coins, stars and original music.
