@@ -30,7 +30,7 @@ Consequently, a Play Store launch cannot be completed for free or without the ac
 4. Return to the APK and tap **Install**. Confirm Android's install prompt.
 5. Tap **Open**, or find **Apex Rush** in the app drawer.
 
-If Android says the package cannot be installed, remove an older Apex Rush sideload first, ensure the APK download finished, and try again. A Play Store build is signed and versioned separately from this debug APK.
+If Android says the package cannot be installed, ensure the APK download finished. If an older Apex Rush debug APK is installed, uninstall it first and retry; uninstalling can erase local progress. GitHub debug builds are not a durable update channel because they are not signed with a developer-managed production key. A Play Store build uses a stable app-signing identity and is the proper route for seamless updates.
 
 ## Google Play readiness: important project gaps
 

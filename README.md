@@ -26,6 +26,8 @@ This game uses **JavaScript + Three.js** for 3D graphics and **Capacitor** for t
 
 Android requires the user to confirm APK installation; a website cannot silently install an app or bypass the security prompt. The Play Store route avoids the unknown-apps prompt, but still requires the user to tap **Install**.
 
+If Android rejects an older sideload while updating, uninstall the old debug build and install this one again. Uninstalling can erase locally saved progress.
+
 </div>
 
 No assets to download, no accounts, no ads, no tracking.
