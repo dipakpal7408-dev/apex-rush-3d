@@ -76,6 +76,9 @@
   // Init UI
   $('#swatches').innerHTML = CAR_COLORS.map((c, i) => '<button class="swatch" role="radio" aria-checked="' + (i === store.data.color) + '" data-c="' + i + '" aria-label="Car colour ' + (i + 1) + '" style="--c:#' + c.toString(16).padStart(6, '0') + '"></button>').join('');
   const snd = $('#btn-sound'); snd.setAttribute('aria-pressed', audio.muted); snd.textContent = audio.muted ? 'Sound off' : 'Sound on';
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+    $('#control-hint').textContent = 'Use the on-screen arrows, Brake and Nitro controls to race. Tap Pause to stop.';
+  }
   $('#btn-play').textContent = store.data.unlocked > 1 ? 'Continue at level ' + Math.min(100, store.data.unlocked) : 'Start racing';
   show('menu'); requestAnimationFrame(frame);
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

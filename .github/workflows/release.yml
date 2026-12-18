@@ -24,6 +24,7 @@ jobs:
           npx --yes @capacitor/assets@4.0.0 generate --android --assetPath assets --iconBackgroundColor '#15171d' --splashBackgroundColor '#15171d'
           VERSION_NAME="${GITHUB_REF_NAME#v}"
           sed -i "s/versionCode 1/versionCode ${GITHUB_RUN_NUMBER}/; s/versionName \"1.0\"/versionName \"${VERSION_NAME}\"/" android/app/build.gradle
+          node scripts/configure-android.js
           cd android
           ./gradlew assembleDebug
           cd ..

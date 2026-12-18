@@ -6,10 +6,20 @@
       this.k = {}; this.t = { left: false, right: false, brake: false, nitro: false };
       addEventListener('keydown', e => { if (e.repeat) return; this.k[e.code] = true; if (['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); });
       addEventListener('keyup', e => { this.k[e.code] = false; });
-      addEventListener('blur', () => { this.k = {}; });
+      addEventListener('blur', () => this.clear());
       document.querySelectorAll('[data-hold]').forEach(b => {
-        const n = b.dataset.hold, set = v => e => { e.preventDefault(); this.t[n] = v; b.classList.toggle('on', v); };
-        b.addEventListener('pointerdown', set(true)); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, set(false)));
+        const n = b.dataset.hold; let pointerId = null;
+        const release = e => {
+          if (pointerId !== e.pointerId) return;
+          pointerId = null; this.t[n] = false; b.classList.remove('on');
+        };
+        b.addEventListener('pointerdown', e => {
+          if (pointerId !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          e.preventDefault(); pointerId = e.pointerId;
+          if (b.setPointerCapture) b.setPointerCapture(pointerId);
+          this.t[n] = true; b.classList.add('on');
+        });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, release));
         b.addEventListener('contextmenu', e => e.preventDefault());
       });
     }

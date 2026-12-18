@@ -20,6 +20,8 @@ The game is split into layers that depend only downward, so rules can be tested 
 ## Rendering (`js/render.js`)
 - One `Renderer` per page. `setLevel(sim)` builds road texture, scenery pool and player car; `draw(dt)` positions meshes from sim state.
 - Meshes are pooled by sim object id and removed when the sim drops the object. Scenery is a fixed ring buffer of 44 props recycled ahead of the player.
+- Geometries, materials and textures are disposed when traffic leaves the pool or a level is replaced, keeping GPU memory bounded across retries and level changes.
+- Coarse-pointer devices use a lower render pixel-ratio cap and disable multisample antialiasing to reduce mobile GPU load.
 - Cars are built from primitives, so the game ships with zero model or texture files.
 
 ## Audio (`js/audio.js`)

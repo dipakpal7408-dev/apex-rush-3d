@@ -98,7 +98,7 @@ Ye ek 3D car racing game hai jisme 100 levels, 10 worlds, boss levels, nitro, co
 One-time repository-owner setup is required: **Settings > Pages > Build and deployment > Source: GitHub Actions**. After that, the workflow in `.github/workflows/pages.yml` deploys on every push to `main`. Until Pages is enabled, the browser link returns 404; use the Android APK above in the meantime.
 
 ## Releases (archive)
-Pushing a tag like `v1.0.2` runs `.github/workflows/release.yml`, tests the game, generates the Android launcher icon from `docs/store/app-icon-512.png`, and attaches both `Apex-Rush-Android.apk` and `apex-rush-3d-<version>.zip` to a GitHub Release. The APK is a free debug/sideload build, not a Play Store-signed production app bundle.
+Pushing a tag like `v1.0.3` runs `.github/workflows/release.yml`, tests the game, generates the Android launcher icon from `docs/store/app-icon-512.png`, and attaches both `Apex-Rush-Android.apk` and `apex-rush-3d-<version>.zip` to a GitHub Release. The APK is a free debug/sideload build, not a Play Store-signed production app bundle.
 
 ## License
 MIT. See [LICENSE](LICENSE).

@@ -58,6 +58,8 @@ npm run android:sync
 npm run android:open
 ```
 
+`npm run android:add` and `npm run android:sync` apply the landscape activity setting automatically so the driving HUD matches the intended orientation.
+
 In Android Studio:
 
 1. Open **Build > Generate Signed Bundle / APK**.

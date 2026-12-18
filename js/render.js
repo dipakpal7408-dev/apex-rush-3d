@@ -5,6 +5,17 @@
   const TRAFFIC = [0x5b6b82, 0x8a8f99, 0xc9533d, 0x3d7f8f, 0x9b8a4b, 0x6a4f8f];
   const M = (c, e) => new THREE.MeshLambertMaterial(e ? { color: c, emissive: c } : { color: c });
   const box = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; };
+  function disposeTree(root) {
+    root.traverse(obj => {
+      if (obj.geometry) obj.geometry.dispose();
+      if (!obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const mat of mats) {
+        for (const value of Object.values(mat)) if (value && value.isTexture) value.dispose();
+        mat.dispose();
+      }
+    });
+  }
 
   function makeCar(color, truck) {
     const grp = new THREE.Group(), body = M(color), glass = M(0x1b2a38), dark = M(0x111111);
@@ -48,19 +59,27 @@
 
   class Renderer {
     constructor(canvas) {
-      this.r = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
-      this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      this.coarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      this.maxPixelRatio = this.coarsePointer ? 1.5 : 2;
+      this.r = new THREE.WebGLRenderer({ canvas: canvas, antialias: !this.coarsePointer, powerPreference: 'high-performance' });
       this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(62, 1, 0.1, 320);
       this.hemi = new THREE.HemisphereLight(0xffffff, 0x555555, 0.85); this.sun = new THREE.DirectionalLight(0xffffff, 0.8); this.sun.position.set(-20, 40, 20);
       this.scene.add(this.hemi, this.sun); this.world = new THREE.Group(); this.scene.add(this.world);
       this.map = new Map(); this.props = []; this.shake = 0; this.color = 0; this.sim = null; this.t = 0;
       this.resize(); window.addEventListener('resize', () => this.resize());
     }
-    resize() { const w = window.innerWidth, h = window.innerHeight; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+    resize() {
+      const w = window.innerWidth, h = window.innerHeight;
+      this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.maxPixelRatio));
+      this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
+    }
     setColor(i) { this.color = i; }
     setLevel(sim) {
-      this.sim = sim; const th = sim.lv.theme; this.map.clear(); this.props = [];
-      while (this.world.children.length) this.world.remove(this.world.children[0]);
+      this.sim = sim; const th = sim.lv.theme;
+      while (this.world.children.length) {
+        const child = this.world.children[0]; this.world.remove(child); disposeTree(child);
+      }
+      this.map.clear(); this.props = []; this.tex = null;
       this.scene.background = new THREE.Color(th.sky); this.scene.fog = new THREE.Fog(th.fog, 40, 230);
       this.hemi.intensity = th.night ? 0.55 : 0.85; this.sun.intensity = th.night ? 0.25 : 0.8;
       const ground = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), M(th.ground)); ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.02, -100); this.world.add(ground);
@@ -86,7 +105,7 @@
         const m = this._mesh('p' + p.id, () => { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 14), M(0xffc400, true)); k.rotation.x = Math.PI / 2; k.userData = {}; return k; });
         m.position.set(p.x, 0.9, -(p.d - sim.dist)); m.rotation.z += dt * 4;
       }
-      for (const [k, m] of this.map) if (m.userData.seen !== this.t) { this.world.remove(m); this.map.delete(k); }
+      for (const [k, m] of this.map) if (m.userData.seen !== this.t) { this.world.remove(m); disposeTree(m); this.map.delete(k); }
       for (const p of this.props) {
         const u = p.userData; let a = u.d - sim.dist; if (a < -10) { u.d += u.N; a += u.N; }
         p.position.set(u.side * (sim.roadW / 2 + u.off), 0, -a);

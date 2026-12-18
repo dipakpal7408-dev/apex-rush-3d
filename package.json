@@ -1,14 +1,14 @@
 {
   "name": "apex-rush-3d",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Apex Rush: 3D traffic racing game with 100 levels and procedural music",
   "license": "MIT",
   "scripts": {
     "start": "npx --yes serve .",
-    "test": "node tests/run.js && node tests/render-smoke.js",
+    "test": "node tests/run.js && node tests/input-smoke.js && node tests/render-smoke.js",
     "docs": "node scripts/gen-level-docs.js",
-    "android:add": "npm run build && npx cap add android",
-    "android:sync": "npm run build && npx cap sync android",
+    "android:add": "npm run build && npx cap add android && node scripts/configure-android.js",
+    "android:sync": "npm run build && npx cap sync android && node scripts/configure-android.js",
     "android:open": "npx cap open android",
     "build": "node scripts/build-www.js"
   },
